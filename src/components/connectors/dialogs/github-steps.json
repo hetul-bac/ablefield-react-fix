@@ -1,0 +1,108 @@
+{
+  "steps": [
+    {
+      "number": 1,
+      "title": "Go to GitHub Settings → Developer settings → GitHub Apps → New GitHub App",
+      "subPoints": null
+    },
+    {
+      "number": 2,
+      "title": "Configure the App:",
+      "subPoints": [
+        "GitHub App name: Enter a unique name (e.g., \"ComplianceConnector-YourOrg\")",
+        "Homepage URL: Your application URL (e.g., https://your-app.com)",
+        "Webhook: Uncheck \"Active\" (not needed for this connector)"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Set Permissions (Repository permissions):",
+      "subPoints": [
+        "Contents: Select Read-only to access files",
+        "Metadata: Select Read-only(auto-enabled required)",
+        "Commit statuses: Select Read-only (optional for commit info)"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Under \"Where can this GitHub App be installed?,\" select of the two options:",
+      "subPoints": [
+        "-Only on this account (for private use)",
+        "-Any account (if sharing across organizations)"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Click \"Create GitHub App\"",
+      "subPoints": null
+    },
+    {
+      "number": 6,
+      "title": "On the App page, copy the App ID (shown at the top)",
+      "subPoints": null
+    },
+    {
+      "number": 7,
+      "title": "Navigate to the Ablefield Tab and Enter the App ID copied from step #6",
+      "subPoints": null
+    },
+    {
+      "number": 8,
+      "title": "Navigate to GitHub Tab, Scroll to \"Private keys\" section, and click \"Generate a private key\"",
+      "subPoints": [
+        "A .pem file will download - keep this secure!"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Navigate to the Ablefield Tab and click to select the .pem file from step #8",
+      "subPoints": null
+    },
+    {
+      "number": 10,
+      "title": "Click \"Install App\"  tab in the left sidebar then select the account/organization by clicking the green install button",
+      "subPoints": null
+    },
+    {
+      "number": 11,
+      "title": "Choose repository access (Only choose one):",
+      "subPoints": [
+        "All repositories",
+        "Only select repositories (choose specific repos)"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Click \"Install\" to complete the installation",
+      "subPoints": null
+    },
+    {
+      "number": 13,
+      "title": "Ensure that you provided the following to complete setup:",
+      "subPoints": [
+        "- App ID from step #6",
+        "- Private Key from the .pem file that was downloaded  from step #7"
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Check the checkbox to \"Verify Connection immediately\"",
+      "subPoints": null
+    },
+    {
+      "number": 15,
+      "title": "Select \"Fetch Connected Apps\" button",
+      "subPoints": null
+    },
+    {
+      "number": 16,
+      "title": "Select the Github Configuration connected",
+      "subPoints": null
+    },
+    {
+      "number": 17,
+      "title": "Select \"Save Configuration\"",
+      "subPoints": null
+    }
+  ]
+}

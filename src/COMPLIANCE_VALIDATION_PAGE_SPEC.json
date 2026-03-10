@@ -1,0 +1,257 @@
+{
+  "page": {
+    "name": "Compliance Validation Page",
+    "description": "Low-fidelity responsive wireframe for compliance validation with high-density data management",
+    "layout": "three-column",
+    "frameworks": ["HIPAA", "SOX", "DCAA"]
+  },
+  "structure": {
+    "globalNavigation": {
+      "topBar": {
+        "scopeSelector": {
+          "type": "dropdown",
+          "label": "Tenant / Team Selector",
+          "purpose": "Display active scope"
+        },
+        "frameworkSelector": {
+          "type": "tabs",
+          "options": ["HIPAA", "SOX", "DCAA"],
+          "label": "Framework Selector"
+        }
+      }
+    },
+    "mainContentArea": {
+      "leftSidebar": {
+        "title": "Summary Panel",
+        "width": "25%",
+        "components": [
+          {
+            "type": "widget",
+            "name": "Compliance Status Heatmap",
+            "label": "Control Status by Family",
+            "visual": "heatmap"
+          },
+          {
+            "type": "metrics",
+            "name": "Summary Cards",
+            "cards": [
+              {
+                "label": "Total Controls",
+                "dataType": "number"
+              },
+              {
+                "label": "Failing Controls",
+                "dataType": "number",
+                "severity": "high"
+              },
+              {
+                "label": "Avg. Confidence Score",
+                "dataType": "percentage"
+              }
+            ]
+          }
+        ]
+      },
+      "centerContent": {
+        "title": "Control List",
+        "width": "50%",
+        "components": [
+          {
+            "type": "header",
+            "title": "[Framework] Control List",
+            "actions": [
+              {
+                "type": "button",
+                "label": "Generate Audit Pack"
+              },
+              {
+                "type": "button",
+                "label": "Export"
+              }
+            ]
+          },
+          {
+            "type": "filterBar",
+            "components": [
+              {
+                "type": "textInput",
+                "placeholder": "Search Controls"
+              },
+              {
+                "type": "dropdown",
+                "label": "Severity Filter"
+              },
+              {
+                "type": "dropdown",
+                "label": "Owner Filter"
+              },
+              {
+                "type": "dropdown",
+                "label": "Status Filter"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "name": "Control List Table",
+            "interactive": true,
+            "rowAction": "Opens Investigation Panel",
+            "columns": [
+              {
+                "name": "Control ID",
+                "type": "text",
+                "sortable": true
+              },
+              {
+                "name": "Control Title",
+                "type": "text",
+                "sortable": true
+              },
+              {
+                "name": "Status",
+                "type": "badge",
+                "values": ["Compliant", "Failing", "Pending"],
+                "sortable": true
+              },
+              {
+                "name": "Owner",
+                "type": "text",
+                "sortable": true
+              },
+              {
+                "name": "Last Validation",
+                "type": "date",
+                "sortable": true
+              },
+              {
+                "name": "Confidence Score",
+                "type": "percentage",
+                "sortable": true
+              }
+            ]
+          }
+        ]
+      },
+      "rightPanel": {
+        "title": "Investigation Panel",
+        "width": "25%",
+        "behavior": "Slides in on row selection",
+        "components": [
+          {
+            "type": "header",
+            "title": "Selected Control: [ID & Title]"
+          },
+          {
+            "type": "card",
+            "name": "AI Explanation Block",
+            "content": "AI Explanation of Validation Result"
+          },
+          {
+            "type": "collapsible",
+            "name": "Correlated Evidence List",
+            "items": [
+              {
+                "label": "Evidence Source",
+                "types": ["Jira Ticket", "AWS Log", "Database Query"],
+                "action": {
+                  "type": "button",
+                  "label": "View Evidence"
+                }
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "name": "Remediation Guidance",
+            "content": "Suggested Remediation from Policy Advisor",
+            "actions": [
+              {
+                "type": "button",
+                "label": "Link/Create JIRA Ticket"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "name": "Audit Tools & History",
+            "components": [
+              {
+                "type": "button",
+                "label": "Override Validation Result",
+                "requiresAudit": true
+              },
+              {
+                "type": "timeline",
+                "label": "Control History Timeline"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "secondaryModal": {
+      "name": "Evidence Viewer",
+      "trigger": "View Evidence button in Investigation Panel",
+      "components": [
+        {
+          "type": "header",
+          "title": "Evidence Viewer: [Source & Timestamp]"
+        },
+        {
+          "type": "textArea",
+          "label": "Raw/Masked Evidence Data",
+          "readonly": true
+        },
+        {
+          "type": "checkbox",
+          "label": "View Unmasked PHI",
+          "warning": true,
+          "requiresAudit": true
+        }
+      ]
+    }
+  },
+  "dataRequirements": {
+    "controls": {
+      "fields": [
+        "id",
+        "title",
+        "status",
+        "owner",
+        "lastValidation",
+        "confidenceScore",
+        "family",
+        "severity",
+        "framework"
+      ]
+    },
+    "evidence": {
+      "fields": [
+        "source",
+        "timestamp",
+        "data",
+        "masked",
+        "type"
+      ]
+    },
+    "aiExplanation": {
+      "fields": [
+        "result",
+        "reasoning",
+        "confidence"
+      ]
+    }
+  },
+  "interactions": {
+    "tableRowClick": "Opens Investigation Panel with selected control",
+    "viewEvidenceClick": "Opens Evidence Viewer Modal",
+    "filterChange": "Updates table data",
+    "frameworkChange": "Reloads all data for selected framework",
+    "scopeChange": "Reloads all data for selected tenant/team"
+  },
+  "responsiveBehavior": {
+    "desktop": "Three-column layout visible",
+    "tablet": "Two-column, right panel overlays",
+    "mobile": "Single column, panels become full-screen sheets"
+  }
+}

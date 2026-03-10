@@ -1,0 +1,597 @@
+{
+  "dashboardConfig": {
+    "name": "Super Admin Dashboard",
+    "version": "2.0.0",
+    "targetRoles": ["orgAdmin", "superAdmin"],
+    "layout": "sections",
+    "responsive": true,
+    "darkModeSupported": true
+  },
+  "sections": [
+    {
+      "id": "hero-metrics",
+      "title": "Key Performance Indicators",
+      "order": 1,
+      "layout": {
+        "type": "grid",
+        "columns": {
+          "desktop": 4,
+          "tablet": 2,
+          "mobile": 1
+        },
+        "gap": "1.5rem"
+      },
+      "metrics": [
+        {
+          "id": "total-scans",
+          "title": "Total Scans",
+          "value": 147,
+          "valueType": "number",
+          "trend": {
+            "value": 12,
+            "direction": "up",
+            "period": "month",
+            "label": "+12% this month"
+          },
+          "icon": {
+            "name": "Activity",
+            "library": "lucide-react"
+          },
+          "color": {
+            "background": "bg-blue-50/50 dark:bg-blue-950/30",
+            "text": "text-blue-600 dark:text-blue-400",
+            "border": "border-blue-200 dark:border-blue-800",
+            "icon": "text-blue-600 dark:text-blue-400"
+          },
+          "size": {
+            "value": "text-4xl",
+            "title": "text-sm",
+            "trend": "text-xs"
+          }
+        },
+        {
+          "id": "issues-found",
+          "title": "Issues Found",
+          "value": 3842,
+          "valueType": "number",
+          "trend": {
+            "value": 8,
+            "direction": "down",
+            "period": "month",
+            "label": "-8% this month"
+          },
+          "icon": {
+            "name": "AlertCircle",
+            "library": "lucide-react"
+          },
+          "color": {
+            "background": "bg-orange-50/50 dark:bg-orange-950/30",
+            "text": "text-orange-600 dark:text-orange-400",
+            "border": "border-orange-200 dark:border-orange-800",
+            "icon": "text-orange-600 dark:text-orange-400"
+          },
+          "size": {
+            "value": "text-4xl",
+            "title": "text-sm",
+            "trend": "text-xs"
+          }
+        },
+        {
+          "id": "issues-resolved",
+          "title": "Issues Resolved",
+          "value": 2156,
+          "valueType": "number",
+          "trend": {
+            "value": 15,
+            "direction": "up",
+            "period": "month",
+            "label": "+15% this month"
+          },
+          "icon": {
+            "name": "CheckCircle2",
+            "library": "lucide-react"
+          },
+          "color": {
+            "background": "bg-green-50/50 dark:bg-green-950/30",
+            "text": "text-green-600 dark:text-green-400",
+            "border": "border-green-200 dark:border-green-800",
+            "icon": "text-green-600 dark:text-green-400"
+          },
+          "size": {
+            "value": "text-4xl",
+            "title": "text-sm",
+            "trend": "text-xs"
+          }
+        },
+        {
+          "id": "avg-compliance",
+          "title": "Avg. Compliance",
+          "value": 82,
+          "valueType": "percentage",
+          "trend": {
+            "value": 5,
+            "direction": "up",
+            "period": "month",
+            "label": "+5% this month"
+          },
+          "icon": {
+            "name": "Target",
+            "library": "lucide-react"
+          },
+          "color": {
+            "background": "bg-teal-50/50 dark:bg-teal-950/30",
+            "text": "text-brand-teal dark:text-teal-400",
+            "border": "border-teal-200 dark:border-teal-800",
+            "icon": "text-brand-teal dark:text-teal-400"
+          },
+          "size": {
+            "value": "text-4xl",
+            "title": "text-sm",
+            "trend": "text-xs"
+          }
+        }
+      ],
+      "styling": {
+        "container": "mb-8",
+        "card": "p-6 rounded-xl border bg-card hover:shadow-lg transition-all duration-200 hover:scale-[1.02]",
+        "cardInner": "space-y-2"
+      }
+    },
+    {
+      "id": "quick-actions",
+      "title": "Quick Actions",
+      "order": 2,
+      "layout": {
+        "type": "grid",
+        "columns": {
+          "desktop": 4,
+          "tablet": 2,
+          "mobile": 1
+        },
+        "gap": "1.5rem"
+      },
+      "actions": [
+        {
+          "id": "website-scanner",
+          "title": "Website Scanner",
+          "description": "Scan websites for WCAG compliance",
+          "icon": {
+            "name": "Globe",
+            "library": "lucide-react"
+          },
+          "color": {
+            "background": "bg-brand-teal/10 dark:bg-brand-teal/20",
+            "icon": "text-brand-teal",
+            "button": "bg-brand-teal hover:bg-brand-teal/90"
+          },
+          "route": "/tools/website-checker",
+          "buttonText": "Start",
+          "isPremium": false
+        },
+        {
+          "id": "manual-testing",
+          "title": "Manual Testing",
+          "description": "Perform manual accessibility checks",
+          "icon": {
+            "name": "ClipboardCheck",
+            "library": "lucide-react"
+          },
+          "color": {
+            "background": "bg-brand-blue/10 dark:bg-brand-blue/20",
+            "icon": "text-brand-blue",
+            "button": "bg-brand-blue hover:bg-brand-blue/90"
+          },
+          "route": "/tools/manual-testing",
+          "buttonText": "Start",
+          "isPremium": false
+        },
+        {
+          "id": "pdf-checker",
+          "title": "PDF Checker",
+          "description": "Check PDF documents for accessibility",
+          "icon": {
+            "name": "FileText",
+            "library": "lucide-react"
+          },
+          "color": {
+            "background": "bg-purple-500/10 dark:bg-purple-500/20",
+            "icon": "text-purple-600 dark:text-purple-400",
+            "button": "bg-purple-600 hover:bg-purple-600/90"
+          },
+          "route": "/tools/pdf-checker",
+          "buttonText": "Start",
+          "isPremium": false
+        },
+        {
+          "id": "setup-connectors",
+          "title": "Setup Connectors",
+          "description": "Integrate with your favorite tools",
+          "type": "connector-gallery",
+          "connectorIcons": [
+            {
+              "name": "Azure DevOps",
+              "iconComponent": "Cloud",
+              "color": "text-blue-600"
+            },
+            {
+              "name": "Jira Cloud",
+              "iconComponent": "Boxes",
+              "color": "text-blue-500"
+            },
+            {
+              "name": "JAWS Inspect",
+              "iconComponent": "Eye",
+              "color": "text-red-600"
+            },
+            {
+              "name": "Microsoft",
+              "iconComponent": "Square",
+              "color": "text-blue-700"
+            },
+            {
+              "name": "Power BI",
+              "iconComponent": "BarChart3",
+              "color": "text-yellow-600"
+            }
+          ],
+          "color": {
+            "background": "bg-action-orange/10 dark:bg-action-orange/20",
+            "icon": "text-action-orange",
+            "button": "bg-action-orange hover:bg-action-orange/90"
+          },
+          "route": "/connectors",
+          "buttonText": "Start",
+          "isPremium": false
+        }
+      ],
+      "styling": {
+        "container": "mb-8",
+        "sectionTitle": "text-2xl mb-6 text-brand-blue dark:text-white",
+        "card": "p-6 rounded-xl border bg-card hover:shadow-xl transition-all duration-200 hover:scale-[1.03] group",
+        "iconContainer": "w-16 h-16 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform",
+        "title": "text-xl mb-2",
+        "description": "text-sm text-muted-foreground mb-4",
+        "button": "w-full text-white flex items-center justify-center gap-2"
+      }
+    },
+    {
+      "id": "compliance-reports",
+      "title": "Compliance Reporting Overview",
+      "order": 3,
+      "layout": {
+        "type": "grid",
+        "columns": {
+          "desktop": 2,
+          "tablet": 2,
+          "mobile": 1
+        },
+        "gap": "1.5rem"
+      },
+      "widgets": [
+        {
+          "id": "website-checks-report",
+          "title": "Website Compliance",
+          "type": "chart",
+          "chartType": "donut",
+          "data": {
+            "passed": {
+              "value": 68,
+              "percentage": 85,
+              "label": "Passed",
+              "color": "#22c55e"
+            },
+            "failed": {
+              "value": 12,
+              "percentage": 15,
+              "label": "Failed",
+              "color": "#ef4444"
+            }
+          },
+          "summary": {
+            "totalScans": 80,
+            "lastScan": "2 hours ago"
+          },
+          "cta": {
+            "text": "View Full Report",
+            "route": "/reports/website-checks"
+          },
+          "icon": {
+            "name": "Globe",
+            "library": "lucide-react"
+          }
+        },
+        {
+          "id": "manual-checks-report",
+          "title": "Manual Testing Progress",
+          "type": "progress",
+          "data": {
+            "completed": {
+              "value": 145,
+              "label": "Completed",
+              "color": "#22c55e"
+            },
+            "pending": {
+              "value": 23,
+              "label": "Pending",
+              "color": "#f59e0b"
+            },
+            "inProgress": {
+              "value": 8,
+              "label": "In Progress",
+              "color": "#3b82f6"
+            }
+          },
+          "summary": {
+            "completionRate": 82,
+            "avgTime": "12 min/check"
+          },
+          "cta": {
+            "text": "View Details",
+            "route": "/reports/manual-checks"
+          },
+          "icon": {
+            "name": "ClipboardCheck",
+            "library": "lucide-react"
+          }
+        },
+        {
+          "id": "pdf-checks-report",
+          "title": "PDF Accessibility",
+          "type": "summary",
+          "data": {
+            "compliant": {
+              "value": 34,
+              "label": "Compliant",
+              "color": "#22c55e"
+            },
+            "issuesFound": {
+              "value": 12,
+              "label": "Issues Found",
+              "color": "#f59e0b"
+            },
+            "notChecked": {
+              "value": 5,
+              "label": "Not Checked",
+              "color": "#94a3b8"
+            }
+          },
+          "summary": {
+            "totalPDFs": 51,
+            "complianceRate": 67
+          },
+          "cta": {
+            "text": "View PDF Reports",
+            "route": "/reports/pdf-checks"
+          },
+          "icon": {
+            "name": "FileText",
+            "library": "lucide-react"
+          }
+        },
+        {
+          "id": "companies-check-reports",
+          "title": "Multi-Company Overview",
+          "type": "chart",
+          "chartType": "horizontalBar",
+          "data": [
+            {
+              "name": "Acme Corp",
+              "compliance": 92,
+              "color": "#22c55e"
+            },
+            {
+              "name": "TechStart Inc",
+              "compliance": 78,
+              "color": "#f59e0b"
+            },
+            {
+              "name": "Global Solutions",
+              "compliance": 85,
+              "color": "#22c55e"
+            },
+            {
+              "name": "Innovation Labs",
+              "compliance": 71,
+              "color": "#ef4444"
+            }
+          ],
+          "summary": {
+            "totalCompanies": 4,
+            "avgCompliance": 81.5
+          },
+          "cta": {
+            "text": "View All Companies",
+            "route": "/reports/companies"
+          },
+          "icon": {
+            "name": "Building2",
+            "library": "lucide-react"
+          }
+        }
+      ],
+      "styling": {
+        "container": "mb-8",
+        "sectionTitle": "text-2xl mb-6 text-brand-blue dark:text-white",
+        "card": "p-6 rounded-xl border bg-card hover:shadow-md transition-all duration-200",
+        "widgetTitle": "text-lg mb-4 flex items-center gap-2",
+        "chartContainer": "h-48 mb-4",
+        "summary": "text-sm text-muted-foreground mb-4",
+        "cta": "text-brand-teal hover:text-brand-teal/80 flex items-center gap-2 text-sm font-medium"
+      }
+    },
+    {
+      "id": "billing-overview",
+      "title": "Administrative & Billing Overview",
+      "order": 4,
+      "layout": {
+        "type": "single",
+        "fullWidth": true
+      },
+      "widget": {
+        "id": "user-billing-overview",
+        "title": "User and Billing Overview",
+        "type": "split-panel",
+        "leftPanel": {
+          "title": "User Statistics",
+          "data": {
+            "activeUsers": {
+              "current": 47,
+              "total": 50,
+              "percentage": 94,
+              "label": "Active Users"
+            }
+          },
+          "icon": {
+            "name": "Users",
+            "library": "lucide-react"
+          }
+        },
+        "rightPanel": {
+          "title": "Billing Information",
+          "data": {
+            "plan": {
+              "name": "Enterprise",
+              "status": "Active",
+              "badge": {
+                "text": "Active",
+                "color": "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300"
+              }
+            },
+            "billing": {
+              "status": "Active",
+              "nextBillingDate": "December 15, 2025",
+              "amount": 1499,
+              "currency": "USD",
+              "period": "month",
+              "paymentMethod": {
+                "type": "Visa",
+                "last4": "4242"
+              }
+            }
+          },
+          "features": [
+            "Unlimited scans",
+            "API access",
+            "Priority support"
+          ],
+          "icon": {
+            "name": "CreditCard",
+            "library": "lucide-react"
+          }
+        },
+        "actions": [
+          {
+            "type": "primary",
+            "text": "Manage Billing",
+            "route": "/billing",
+            "icon": "Settings"
+          },
+          {
+            "type": "secondary",
+            "text": "Upgrade Seats",
+            "action": "openModal",
+            "modalType": "upgradeSeat",
+            "icon": "UserPlus"
+          }
+        ]
+      },
+      "styling": {
+        "container": "mb-8",
+        "sectionTitle": "text-2xl mb-6 text-brand-blue dark:text-white",
+        "card": "p-8 rounded-xl border bg-card",
+        "splitLayout": "grid md:grid-cols-2 gap-8",
+        "panelTitle": "text-sm uppercase tracking-wide text-muted-foreground mb-4",
+        "statValue": "text-3xl mb-2",
+        "progressBar": "h-2 bg-muted rounded-full overflow-hidden",
+        "actionButtons": "flex gap-3 mt-6"
+      }
+    }
+  ],
+  "interactions": {
+    "hoverEffects": {
+      "kpiCards": "scale-[1.02] shadow-lg",
+      "actionCards": "scale-[1.03] shadow-xl",
+      "reportWidgets": "shadow-md border-brand-teal",
+      "buttons": "opacity-90 translate-x-1"
+    },
+    "clickEffects": {
+      "cards": "scale-[0.98]",
+      "buttons": "scale-[0.95]"
+    },
+    "loadingStates": {
+      "kpiValues": "skeleton-shimmer",
+      "charts": "spinner-center",
+      "lists": "pulse-animation"
+    }
+  },
+  "accessibility": {
+    "keyboardNavigation": {
+      "enabled": true,
+      "tabOrder": "top-to-bottom-left-to-right",
+      "focusIndicator": "ring-2 ring-brand-teal ring-offset-2"
+    },
+    "skipLinks": [
+      {
+        "text": "Skip to metrics",
+        "target": "#hero-metrics"
+      },
+      {
+        "text": "Skip to actions",
+        "target": "#quick-actions"
+      },
+      {
+        "text": "Skip to reports",
+        "target": "#compliance-reports"
+      }
+    ],
+    "ariaLabels": {
+      "trendUp": "increased by {value} percent this month",
+      "trendDown": "decreased by {value} percent this month",
+      "chartDataTable": "Data table available for screen readers"
+    },
+    "colorContrast": {
+      "text": "4.5:1",
+      "largeText": "3:1",
+      "icons": "3:1"
+    }
+  },
+  "performance": {
+    "dataLoading": {
+      "kpis": {
+        "strategy": "immediate",
+        "cache": "5min"
+      },
+      "charts": {
+        "strategy": "lazy",
+        "viewport": true
+      },
+      "widgets": {
+        "strategy": "progressive",
+        "order": "top-to-bottom"
+      }
+    },
+    "optimization": {
+      "memoization": [
+        "MetricCard",
+        "ActionCard",
+        "ReportWidget"
+      ],
+      "debounce": [
+        "chartRender"
+      ],
+      "virtualScrolling": {
+        "enabled": true,
+        "threshold": 20
+      }
+    }
+  },
+  "mockData": {
+    "enabled": true,
+    "apiEndpoints": {
+      "kpiMetrics": "/api/dashboard/kpi",
+      "reports": "/api/dashboard/reports",
+      "billing": "/api/dashboard/billing",
+      "userStats": "/api/dashboard/users"
+    }
+  }
+}
